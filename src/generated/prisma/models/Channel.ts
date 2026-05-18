@@ -266,6 +266,7 @@ export type ChannelOrderByWithRelationInput = {
 
 export type ChannelWhereUniqueInput = Prisma.AtLeast<{
   id?: number
+  bufferAccountId_bufferChannelId?: Prisma.ChannelBufferAccountIdBufferChannelIdCompoundUniqueInput
   AND?: Prisma.ChannelWhereInput | Prisma.ChannelWhereInput[]
   OR?: Prisma.ChannelWhereInput[]
   NOT?: Prisma.ChannelWhereInput | Prisma.ChannelWhereInput[]
@@ -279,7 +280,7 @@ export type ChannelWhereUniqueInput = Prisma.AtLeast<{
   bufferAccount?: Prisma.XOR<Prisma.BufferAccountScalarRelationFilter, Prisma.BufferAccountWhereInput>
   postChannels?: Prisma.PostChannelListRelationFilter
   analytics?: Prisma.AnalyticsListRelationFilter
-}, "id">
+}, "id" | "bufferAccountId_bufferChannelId">
 
 export type ChannelOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -406,6 +407,11 @@ export type ChannelOrderByRelevanceInput = {
   fields: Prisma.ChannelOrderByRelevanceFieldEnum | Prisma.ChannelOrderByRelevanceFieldEnum[]
   sort: Prisma.SortOrder
   search: string
+}
+
+export type ChannelBufferAccountIdBufferChannelIdCompoundUniqueInput = {
+  bufferAccountId: number
+  bufferChannelId: string
 }
 
 export type ChannelCountOrderByAggregateInput = {

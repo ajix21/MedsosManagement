@@ -58,6 +58,7 @@ model Channel {
   postChannels  PostChannel[]
   analytics     Analytics[]
 
+  @@unique([bufferAccountId, bufferChannelId])
   @@map("channels")
 }
 
