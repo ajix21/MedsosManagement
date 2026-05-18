@@ -1,0 +1,99 @@
+'use client'
+
+import { useEffect, useState } from 'react'
+import { toast } from 'sonner'
+import { Card, CardContent } from '@/components/ui/card'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import { Skeleton } from '@/components/ui/skeleton'
+import { Trash2, Clock } from 'lucide-react'
+import { PLATFORM_LABELS, PLATFORM_COLORS, type Post, type Platform } from '@/types'
+
+const STATUS_COLOR: Record<string, string> = {
+  scheduled: 'bg-blue-900 text-blue-300',
+  sent: 'bg-green-900 text-green-300',
+  failed: 'bg-red-900 text-red-300',
+}
+
+export default function QueuePage() {
+  const [posts, setPosts] = useState<Post[]>([])
+  const [loading, setLoading] = useState(true)
+
+  async function load() {
+    const accountId = localStorage.getItem('activeAccountId') ?? ''
+    const res = await fetch(`/api/posts?status=scheduled&bufferAccountId=${accountId}`)
+    const data = await res.json()
+    setPosts(data.posts)
+    setLoading(false)
+  }
+
+  useEffect(() => { load() }, [])
+
+  async function handleDelete(id: number) {
+    if (!confirm('Hapus post ini dari antrian?')) return
+    await fetch(`/api/posts/${id}`, { method: 'DELETE' })
+    toast.success('Post dihapus dari antrian')
+    load()
+  }
+
+  function groupByDate(posts: Post[]) {
+    return posts.reduce<Record<string, Post[]>>((acc, p) => {
+      const date = p.scheduledAt
+        ? new Date(p.scheduledAt).toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
+        : 'Tanpa Jadwal'
+      acc[date] = [...(acc[date] ?? []), p]
+      return acc
+    }, {})
+  }
+
+  if (loading) return <div className="space-y-4">{[1,2,3].map((i) => <Skeleton key={i} className="h-20 bg-slate-800" />)}</div>
+
+  const grouped = groupByDate(posts)
+
+  return (
+    <div className="space-y-6">
+      <h1 className="text-2xl font-bold">Antrian Post</h1>
+      {!posts.length && <p className="text-slate-400 text-center py-12">Tidak ada post terjadwal.</p>}
+      {Object.entries(grouped).map(([date, datePosts]) => (
+        <div key={date} className="space-y-2">
+          <div className="flex items-center gap-2">
+            <Clock className="h-4 w-4 text-slate-500" />
+            <h2 className="text-sm font-medium text-slate-400">{date}</h2>
+          </div>
+          {datePosts.map((post) => (
+            <Card key={post.id} className="bg-slate-900 border-slate-800">
+              <CardContent className="py-4 flex items-start gap-4">
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center gap-2 mb-1 flex-wrap">
+                    {post.postChannels?.map((pc) => (
+                      <span key={pc.id}
+                        style={{ background: PLATFORM_COLORS[pc.channel?.platform as Platform] }}
+                        className="text-white text-xs px-2 py-0.5 rounded-full">
+                        {PLATFORM_LABELS[pc.channel?.platform as Platform]}
+                      </span>
+                    ))}
+                    {post.postChannels?.map((pc) => (
+                      <Badge key={`s-${pc.id}`} className={`text-xs ${STATUS_COLOR[pc.status ?? 'scheduled']}`}>
+                        {pc.status}
+                      </Badge>
+                    ))}
+                  </div>
+                  <p className="text-slate-200 text-sm line-clamp-2">{post.content}</p>
+                  {post.scheduledAt && (
+                    <p className="text-slate-500 text-xs mt-1">
+                      {new Date(post.scheduledAt).toLocaleString('id-ID')}
+                    </p>
+                  )}
+                </div>
+                <Button variant="ghost" size="icon" onClick={() => handleDelete(post.id)}
+                  className="text-red-400 hover:text-red-300 flex-shrink-0">
+                  <Trash2 className="h-4 w-4" />
+                </Button>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      ))}
+    </div>
+  )
+}
