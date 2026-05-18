@@ -16,7 +16,14 @@ export function encrypt(text: string): string {
 }
 
 export function decrypt(text: string): string {
-  const [ivHex, encryptedHex] = text.split(':')
+  const parts = text.split(':')
+  if (parts.length !== 2 || !parts[0] || !parts[1]) {
+    throw new Error('Invalid encrypted format')
+  }
+  const [ivHex, encryptedHex] = parts
+  if (!/^[0-9a-f]{32}$/i.test(ivHex)) {
+    throw new Error('Invalid encrypted format: bad IV')
+  }
   const iv = Buffer.from(ivHex, 'hex')
   const encrypted = Buffer.from(encryptedHex, 'hex')
   const decipher = createDecipheriv(ALGORITHM, getKey(), iv)
