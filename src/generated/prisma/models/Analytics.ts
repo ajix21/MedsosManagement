@@ -297,6 +297,7 @@ export type AnalyticsWhereInput = {
   date?: Prisma.DateTimeFilter<"Analytics"> | Date | string
   syncedAt?: Prisma.DateTimeFilter<"Analytics"> | Date | string
   channel?: Prisma.XOR<Prisma.ChannelScalarRelationFilter, Prisma.ChannelWhereInput>
+  post?: Prisma.XOR<Prisma.PostNullableScalarRelationFilter, Prisma.PostWhereInput> | null
 }
 
 export type AnalyticsOrderByWithRelationInput = {
@@ -312,6 +313,7 @@ export type AnalyticsOrderByWithRelationInput = {
   date?: Prisma.SortOrder
   syncedAt?: Prisma.SortOrder
   channel?: Prisma.ChannelOrderByWithRelationInput
+  post?: Prisma.PostOrderByWithRelationInput
 }
 
 export type AnalyticsWhereUniqueInput = Prisma.AtLeast<{
@@ -330,6 +332,7 @@ export type AnalyticsWhereUniqueInput = Prisma.AtLeast<{
   date?: Prisma.DateTimeFilter<"Analytics"> | Date | string
   syncedAt?: Prisma.DateTimeFilter<"Analytics"> | Date | string
   channel?: Prisma.XOR<Prisma.ChannelScalarRelationFilter, Prisma.ChannelWhereInput>
+  post?: Prisma.XOR<Prisma.PostNullableScalarRelationFilter, Prisma.PostWhereInput> | null
 }, "id">
 
 export type AnalyticsOrderByWithAggregationInput = {
@@ -369,7 +372,6 @@ export type AnalyticsScalarWhereWithAggregatesInput = {
 }
 
 export type AnalyticsCreateInput = {
-  postId?: number | null
   impressions?: number
   reach?: number
   likes?: number
@@ -379,6 +381,7 @@ export type AnalyticsCreateInput = {
   date: Date | string
   syncedAt: Date | string
   channel: Prisma.ChannelCreateNestedOneWithoutAnalyticsInput
+  post?: Prisma.PostCreateNestedOneWithoutAnalyticsInput
 }
 
 export type AnalyticsUncheckedCreateInput = {
@@ -396,7 +399,6 @@ export type AnalyticsUncheckedCreateInput = {
 }
 
 export type AnalyticsUpdateInput = {
-  postId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   impressions?: Prisma.IntFieldUpdateOperationsInput | number
   reach?: Prisma.IntFieldUpdateOperationsInput | number
   likes?: Prisma.IntFieldUpdateOperationsInput | number
@@ -406,6 +408,7 @@ export type AnalyticsUpdateInput = {
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   syncedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   channel?: Prisma.ChannelUpdateOneRequiredWithoutAnalyticsNestedInput
+  post?: Prisma.PostUpdateOneWithoutAnalyticsNestedInput
 }
 
 export type AnalyticsUncheckedUpdateInput = {
@@ -437,7 +440,6 @@ export type AnalyticsCreateManyInput = {
 }
 
 export type AnalyticsUpdateManyMutationInput = {
-  postId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   impressions?: Prisma.IntFieldUpdateOperationsInput | number
   reach?: Prisma.IntFieldUpdateOperationsInput | number
   likes?: Prisma.IntFieldUpdateOperationsInput | number
@@ -580,8 +582,49 @@ export type AnalyticsUncheckedUpdateManyWithoutChannelNestedInput = {
   deleteMany?: Prisma.AnalyticsScalarWhereInput | Prisma.AnalyticsScalarWhereInput[]
 }
 
+export type AnalyticsCreateNestedManyWithoutPostInput = {
+  create?: Prisma.XOR<Prisma.AnalyticsCreateWithoutPostInput, Prisma.AnalyticsUncheckedCreateWithoutPostInput> | Prisma.AnalyticsCreateWithoutPostInput[] | Prisma.AnalyticsUncheckedCreateWithoutPostInput[]
+  connectOrCreate?: Prisma.AnalyticsCreateOrConnectWithoutPostInput | Prisma.AnalyticsCreateOrConnectWithoutPostInput[]
+  createMany?: Prisma.AnalyticsCreateManyPostInputEnvelope
+  connect?: Prisma.AnalyticsWhereUniqueInput | Prisma.AnalyticsWhereUniqueInput[]
+}
+
+export type AnalyticsUncheckedCreateNestedManyWithoutPostInput = {
+  create?: Prisma.XOR<Prisma.AnalyticsCreateWithoutPostInput, Prisma.AnalyticsUncheckedCreateWithoutPostInput> | Prisma.AnalyticsCreateWithoutPostInput[] | Prisma.AnalyticsUncheckedCreateWithoutPostInput[]
+  connectOrCreate?: Prisma.AnalyticsCreateOrConnectWithoutPostInput | Prisma.AnalyticsCreateOrConnectWithoutPostInput[]
+  createMany?: Prisma.AnalyticsCreateManyPostInputEnvelope
+  connect?: Prisma.AnalyticsWhereUniqueInput | Prisma.AnalyticsWhereUniqueInput[]
+}
+
+export type AnalyticsUpdateManyWithoutPostNestedInput = {
+  create?: Prisma.XOR<Prisma.AnalyticsCreateWithoutPostInput, Prisma.AnalyticsUncheckedCreateWithoutPostInput> | Prisma.AnalyticsCreateWithoutPostInput[] | Prisma.AnalyticsUncheckedCreateWithoutPostInput[]
+  connectOrCreate?: Prisma.AnalyticsCreateOrConnectWithoutPostInput | Prisma.AnalyticsCreateOrConnectWithoutPostInput[]
+  upsert?: Prisma.AnalyticsUpsertWithWhereUniqueWithoutPostInput | Prisma.AnalyticsUpsertWithWhereUniqueWithoutPostInput[]
+  createMany?: Prisma.AnalyticsCreateManyPostInputEnvelope
+  set?: Prisma.AnalyticsWhereUniqueInput | Prisma.AnalyticsWhereUniqueInput[]
+  disconnect?: Prisma.AnalyticsWhereUniqueInput | Prisma.AnalyticsWhereUniqueInput[]
+  delete?: Prisma.AnalyticsWhereUniqueInput | Prisma.AnalyticsWhereUniqueInput[]
+  connect?: Prisma.AnalyticsWhereUniqueInput | Prisma.AnalyticsWhereUniqueInput[]
+  update?: Prisma.AnalyticsUpdateWithWhereUniqueWithoutPostInput | Prisma.AnalyticsUpdateWithWhereUniqueWithoutPostInput[]
+  updateMany?: Prisma.AnalyticsUpdateManyWithWhereWithoutPostInput | Prisma.AnalyticsUpdateManyWithWhereWithoutPostInput[]
+  deleteMany?: Prisma.AnalyticsScalarWhereInput | Prisma.AnalyticsScalarWhereInput[]
+}
+
+export type AnalyticsUncheckedUpdateManyWithoutPostNestedInput = {
+  create?: Prisma.XOR<Prisma.AnalyticsCreateWithoutPostInput, Prisma.AnalyticsUncheckedCreateWithoutPostInput> | Prisma.AnalyticsCreateWithoutPostInput[] | Prisma.AnalyticsUncheckedCreateWithoutPostInput[]
+  connectOrCreate?: Prisma.AnalyticsCreateOrConnectWithoutPostInput | Prisma.AnalyticsCreateOrConnectWithoutPostInput[]
+  upsert?: Prisma.AnalyticsUpsertWithWhereUniqueWithoutPostInput | Prisma.AnalyticsUpsertWithWhereUniqueWithoutPostInput[]
+  createMany?: Prisma.AnalyticsCreateManyPostInputEnvelope
+  set?: Prisma.AnalyticsWhereUniqueInput | Prisma.AnalyticsWhereUniqueInput[]
+  disconnect?: Prisma.AnalyticsWhereUniqueInput | Prisma.AnalyticsWhereUniqueInput[]
+  delete?: Prisma.AnalyticsWhereUniqueInput | Prisma.AnalyticsWhereUniqueInput[]
+  connect?: Prisma.AnalyticsWhereUniqueInput | Prisma.AnalyticsWhereUniqueInput[]
+  update?: Prisma.AnalyticsUpdateWithWhereUniqueWithoutPostInput | Prisma.AnalyticsUpdateWithWhereUniqueWithoutPostInput[]
+  updateMany?: Prisma.AnalyticsUpdateManyWithWhereWithoutPostInput | Prisma.AnalyticsUpdateManyWithWhereWithoutPostInput[]
+  deleteMany?: Prisma.AnalyticsScalarWhereInput | Prisma.AnalyticsScalarWhereInput[]
+}
+
 export type AnalyticsCreateWithoutChannelInput = {
-  postId?: number | null
   impressions?: number
   reach?: number
   likes?: number
@@ -590,6 +633,7 @@ export type AnalyticsCreateWithoutChannelInput = {
   clicks?: number
   date: Date | string
   syncedAt: Date | string
+  post?: Prisma.PostCreateNestedOneWithoutAnalyticsInput
 }
 
 export type AnalyticsUncheckedCreateWithoutChannelInput = {
@@ -648,6 +692,57 @@ export type AnalyticsScalarWhereInput = {
   syncedAt?: Prisma.DateTimeFilter<"Analytics"> | Date | string
 }
 
+export type AnalyticsCreateWithoutPostInput = {
+  impressions?: number
+  reach?: number
+  likes?: number
+  comments?: number
+  shares?: number
+  clicks?: number
+  date: Date | string
+  syncedAt: Date | string
+  channel: Prisma.ChannelCreateNestedOneWithoutAnalyticsInput
+}
+
+export type AnalyticsUncheckedCreateWithoutPostInput = {
+  id?: number
+  channelId: number
+  impressions?: number
+  reach?: number
+  likes?: number
+  comments?: number
+  shares?: number
+  clicks?: number
+  date: Date | string
+  syncedAt: Date | string
+}
+
+export type AnalyticsCreateOrConnectWithoutPostInput = {
+  where: Prisma.AnalyticsWhereUniqueInput
+  create: Prisma.XOR<Prisma.AnalyticsCreateWithoutPostInput, Prisma.AnalyticsUncheckedCreateWithoutPostInput>
+}
+
+export type AnalyticsCreateManyPostInputEnvelope = {
+  data: Prisma.AnalyticsCreateManyPostInput | Prisma.AnalyticsCreateManyPostInput[]
+  skipDuplicates?: boolean
+}
+
+export type AnalyticsUpsertWithWhereUniqueWithoutPostInput = {
+  where: Prisma.AnalyticsWhereUniqueInput
+  update: Prisma.XOR<Prisma.AnalyticsUpdateWithoutPostInput, Prisma.AnalyticsUncheckedUpdateWithoutPostInput>
+  create: Prisma.XOR<Prisma.AnalyticsCreateWithoutPostInput, Prisma.AnalyticsUncheckedCreateWithoutPostInput>
+}
+
+export type AnalyticsUpdateWithWhereUniqueWithoutPostInput = {
+  where: Prisma.AnalyticsWhereUniqueInput
+  data: Prisma.XOR<Prisma.AnalyticsUpdateWithoutPostInput, Prisma.AnalyticsUncheckedUpdateWithoutPostInput>
+}
+
+export type AnalyticsUpdateManyWithWhereWithoutPostInput = {
+  where: Prisma.AnalyticsScalarWhereInput
+  data: Prisma.XOR<Prisma.AnalyticsUpdateManyMutationInput, Prisma.AnalyticsUncheckedUpdateManyWithoutPostInput>
+}
+
 export type AnalyticsCreateManyChannelInput = {
   id?: number
   postId?: number | null
@@ -662,7 +757,6 @@ export type AnalyticsCreateManyChannelInput = {
 }
 
 export type AnalyticsUpdateWithoutChannelInput = {
-  postId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   impressions?: Prisma.IntFieldUpdateOperationsInput | number
   reach?: Prisma.IntFieldUpdateOperationsInput | number
   likes?: Prisma.IntFieldUpdateOperationsInput | number
@@ -671,6 +765,7 @@ export type AnalyticsUpdateWithoutChannelInput = {
   clicks?: Prisma.IntFieldUpdateOperationsInput | number
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   syncedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  post?: Prisma.PostUpdateOneWithoutAnalyticsNestedInput
 }
 
 export type AnalyticsUncheckedUpdateWithoutChannelInput = {
@@ -699,6 +794,57 @@ export type AnalyticsUncheckedUpdateManyWithoutChannelInput = {
   syncedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
+export type AnalyticsCreateManyPostInput = {
+  id?: number
+  channelId: number
+  impressions?: number
+  reach?: number
+  likes?: number
+  comments?: number
+  shares?: number
+  clicks?: number
+  date: Date | string
+  syncedAt: Date | string
+}
+
+export type AnalyticsUpdateWithoutPostInput = {
+  impressions?: Prisma.IntFieldUpdateOperationsInput | number
+  reach?: Prisma.IntFieldUpdateOperationsInput | number
+  likes?: Prisma.IntFieldUpdateOperationsInput | number
+  comments?: Prisma.IntFieldUpdateOperationsInput | number
+  shares?: Prisma.IntFieldUpdateOperationsInput | number
+  clicks?: Prisma.IntFieldUpdateOperationsInput | number
+  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  syncedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  channel?: Prisma.ChannelUpdateOneRequiredWithoutAnalyticsNestedInput
+}
+
+export type AnalyticsUncheckedUpdateWithoutPostInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  channelId?: Prisma.IntFieldUpdateOperationsInput | number
+  impressions?: Prisma.IntFieldUpdateOperationsInput | number
+  reach?: Prisma.IntFieldUpdateOperationsInput | number
+  likes?: Prisma.IntFieldUpdateOperationsInput | number
+  comments?: Prisma.IntFieldUpdateOperationsInput | number
+  shares?: Prisma.IntFieldUpdateOperationsInput | number
+  clicks?: Prisma.IntFieldUpdateOperationsInput | number
+  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  syncedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type AnalyticsUncheckedUpdateManyWithoutPostInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  channelId?: Prisma.IntFieldUpdateOperationsInput | number
+  impressions?: Prisma.IntFieldUpdateOperationsInput | number
+  reach?: Prisma.IntFieldUpdateOperationsInput | number
+  likes?: Prisma.IntFieldUpdateOperationsInput | number
+  comments?: Prisma.IntFieldUpdateOperationsInput | number
+  shares?: Prisma.IntFieldUpdateOperationsInput | number
+  clicks?: Prisma.IntFieldUpdateOperationsInput | number
+  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  syncedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
 
 
 export type AnalyticsSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -714,6 +860,7 @@ export type AnalyticsSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   date?: boolean
   syncedAt?: boolean
   channel?: boolean | Prisma.ChannelDefaultArgs<ExtArgs>
+  post?: boolean | Prisma.Analytics$postArgs<ExtArgs>
 }, ExtArgs["result"]["analytics"]>
 
 
@@ -735,12 +882,14 @@ export type AnalyticsSelectScalar = {
 export type AnalyticsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "channelId" | "postId" | "impressions" | "reach" | "likes" | "comments" | "shares" | "clicks" | "date" | "syncedAt", ExtArgs["result"]["analytics"]>
 export type AnalyticsInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   channel?: boolean | Prisma.ChannelDefaultArgs<ExtArgs>
+  post?: boolean | Prisma.Analytics$postArgs<ExtArgs>
 }
 
 export type $AnalyticsPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Analytics"
   objects: {
     channel: Prisma.$ChannelPayload<ExtArgs>
+    post: Prisma.$PostPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1095,6 +1244,7 @@ readonly fields: AnalyticsFieldRefs;
 export interface Prisma__AnalyticsClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   channel<T extends Prisma.ChannelDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ChannelDefaultArgs<ExtArgs>>): Prisma.Prisma__ChannelClient<runtime.Types.Result.GetResult<Prisma.$ChannelPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  post<T extends Prisma.Analytics$postArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Analytics$postArgs<ExtArgs>>): Prisma.Prisma__PostClient<runtime.Types.Result.GetResult<Prisma.$PostPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1475,6 +1625,25 @@ export type AnalyticsDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Int
    * Limit how many Analytics to delete.
    */
   limit?: number
+}
+
+/**
+ * Analytics.post
+ */
+export type Analytics$postArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Post
+   */
+  select?: Prisma.PostSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Post
+   */
+  omit?: Prisma.PostOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PostInclude<ExtArgs> | null
+  where?: Prisma.PostWhereInput
 }
 
 /**

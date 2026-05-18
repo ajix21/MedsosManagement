@@ -273,6 +273,7 @@ export type PostWhereInput = {
   bulkJob?: Prisma.XOR<Prisma.BulkJobNullableScalarRelationFilter, Prisma.BulkJobWhereInput> | null
   postChannels?: Prisma.PostChannelListRelationFilter
   media?: Prisma.PostMediaListRelationFilter
+  analytics?: Prisma.AnalyticsListRelationFilter
 }
 
 export type PostOrderByWithRelationInput = {
@@ -291,6 +292,7 @@ export type PostOrderByWithRelationInput = {
   bulkJob?: Prisma.BulkJobOrderByWithRelationInput
   postChannels?: Prisma.PostChannelOrderByRelationAggregateInput
   media?: Prisma.PostMediaOrderByRelationAggregateInput
+  analytics?: Prisma.AnalyticsOrderByRelationAggregateInput
   _relevance?: Prisma.PostOrderByRelevanceInput
 }
 
@@ -313,6 +315,7 @@ export type PostWhereUniqueInput = Prisma.AtLeast<{
   bulkJob?: Prisma.XOR<Prisma.BulkJobNullableScalarRelationFilter, Prisma.BulkJobWhereInput> | null
   postChannels?: Prisma.PostChannelListRelationFilter
   media?: Prisma.PostMediaListRelationFilter
+  analytics?: Prisma.AnalyticsListRelationFilter
 }, "id">
 
 export type PostOrderByWithAggregationInput = {
@@ -361,6 +364,7 @@ export type PostCreateInput = {
   bulkJob?: Prisma.BulkJobCreateNestedOneWithoutPostsInput
   postChannels?: Prisma.PostChannelCreateNestedManyWithoutPostInput
   media?: Prisma.PostMediaCreateNestedManyWithoutPostInput
+  analytics?: Prisma.AnalyticsCreateNestedManyWithoutPostInput
 }
 
 export type PostUncheckedCreateInput = {
@@ -376,6 +380,7 @@ export type PostUncheckedCreateInput = {
   updatedAt?: Date | string
   postChannels?: Prisma.PostChannelUncheckedCreateNestedManyWithoutPostInput
   media?: Prisma.PostMediaUncheckedCreateNestedManyWithoutPostInput
+  analytics?: Prisma.AnalyticsUncheckedCreateNestedManyWithoutPostInput
 }
 
 export type PostUpdateInput = {
@@ -390,6 +395,7 @@ export type PostUpdateInput = {
   bulkJob?: Prisma.BulkJobUpdateOneWithoutPostsNestedInput
   postChannels?: Prisma.PostChannelUpdateManyWithoutPostNestedInput
   media?: Prisma.PostMediaUpdateManyWithoutPostNestedInput
+  analytics?: Prisma.AnalyticsUpdateManyWithoutPostNestedInput
 }
 
 export type PostUncheckedUpdateInput = {
@@ -405,6 +411,7 @@ export type PostUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   postChannels?: Prisma.PostChannelUncheckedUpdateManyWithoutPostNestedInput
   media?: Prisma.PostMediaUncheckedUpdateManyWithoutPostNestedInput
+  analytics?: Prisma.AnalyticsUncheckedUpdateManyWithoutPostNestedInput
 }
 
 export type PostCreateManyInput = {
@@ -514,6 +521,11 @@ export type PostSumOrderByAggregateInput = {
 export type PostScalarRelationFilter = {
   is?: Prisma.PostWhereInput
   isNot?: Prisma.PostWhereInput
+}
+
+export type PostNullableScalarRelationFilter = {
+  is?: Prisma.PostWhereInput | null
+  isNot?: Prisma.PostWhereInput | null
 }
 
 export type PostCreateNestedManyWithoutCreatorInput = {
@@ -640,6 +652,22 @@ export type PostUpdateOneRequiredWithoutMediaNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.PostUpdateToOneWithWhereWithoutMediaInput, Prisma.PostUpdateWithoutMediaInput>, Prisma.PostUncheckedUpdateWithoutMediaInput>
 }
 
+export type PostCreateNestedOneWithoutAnalyticsInput = {
+  create?: Prisma.XOR<Prisma.PostCreateWithoutAnalyticsInput, Prisma.PostUncheckedCreateWithoutAnalyticsInput>
+  connectOrCreate?: Prisma.PostCreateOrConnectWithoutAnalyticsInput
+  connect?: Prisma.PostWhereUniqueInput
+}
+
+export type PostUpdateOneWithoutAnalyticsNestedInput = {
+  create?: Prisma.XOR<Prisma.PostCreateWithoutAnalyticsInput, Prisma.PostUncheckedCreateWithoutAnalyticsInput>
+  connectOrCreate?: Prisma.PostCreateOrConnectWithoutAnalyticsInput
+  upsert?: Prisma.PostUpsertWithoutAnalyticsInput
+  disconnect?: Prisma.PostWhereInput | boolean
+  delete?: Prisma.PostWhereInput | boolean
+  connect?: Prisma.PostWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PostUpdateToOneWithWhereWithoutAnalyticsInput, Prisma.PostUpdateWithoutAnalyticsInput>, Prisma.PostUncheckedUpdateWithoutAnalyticsInput>
+}
+
 export type PostCreateNestedManyWithoutBulkJobInput = {
   create?: Prisma.XOR<Prisma.PostCreateWithoutBulkJobInput, Prisma.PostUncheckedCreateWithoutBulkJobInput> | Prisma.PostCreateWithoutBulkJobInput[] | Prisma.PostUncheckedCreateWithoutBulkJobInput[]
   connectOrCreate?: Prisma.PostCreateOrConnectWithoutBulkJobInput | Prisma.PostCreateOrConnectWithoutBulkJobInput[]
@@ -693,6 +721,7 @@ export type PostCreateWithoutCreatorInput = {
   bulkJob?: Prisma.BulkJobCreateNestedOneWithoutPostsInput
   postChannels?: Prisma.PostChannelCreateNestedManyWithoutPostInput
   media?: Prisma.PostMediaCreateNestedManyWithoutPostInput
+  analytics?: Prisma.AnalyticsCreateNestedManyWithoutPostInput
 }
 
 export type PostUncheckedCreateWithoutCreatorInput = {
@@ -707,6 +736,7 @@ export type PostUncheckedCreateWithoutCreatorInput = {
   updatedAt?: Date | string
   postChannels?: Prisma.PostChannelUncheckedCreateNestedManyWithoutPostInput
   media?: Prisma.PostMediaUncheckedCreateNestedManyWithoutPostInput
+  analytics?: Prisma.AnalyticsUncheckedCreateNestedManyWithoutPostInput
 }
 
 export type PostCreateOrConnectWithoutCreatorInput = {
@@ -762,6 +792,7 @@ export type PostCreateWithoutBufferAccountInput = {
   bulkJob?: Prisma.BulkJobCreateNestedOneWithoutPostsInput
   postChannels?: Prisma.PostChannelCreateNestedManyWithoutPostInput
   media?: Prisma.PostMediaCreateNestedManyWithoutPostInput
+  analytics?: Prisma.AnalyticsCreateNestedManyWithoutPostInput
 }
 
 export type PostUncheckedCreateWithoutBufferAccountInput = {
@@ -776,6 +807,7 @@ export type PostUncheckedCreateWithoutBufferAccountInput = {
   updatedAt?: Date | string
   postChannels?: Prisma.PostChannelUncheckedCreateNestedManyWithoutPostInput
   media?: Prisma.PostMediaUncheckedCreateNestedManyWithoutPostInput
+  analytics?: Prisma.AnalyticsUncheckedCreateNestedManyWithoutPostInput
 }
 
 export type PostCreateOrConnectWithoutBufferAccountInput = {
@@ -815,6 +847,7 @@ export type PostCreateWithoutPostChannelsInput = {
   creator: Prisma.UserCreateNestedOneWithoutPostsInput
   bulkJob?: Prisma.BulkJobCreateNestedOneWithoutPostsInput
   media?: Prisma.PostMediaCreateNestedManyWithoutPostInput
+  analytics?: Prisma.AnalyticsCreateNestedManyWithoutPostInput
 }
 
 export type PostUncheckedCreateWithoutPostChannelsInput = {
@@ -829,6 +862,7 @@ export type PostUncheckedCreateWithoutPostChannelsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   media?: Prisma.PostMediaUncheckedCreateNestedManyWithoutPostInput
+  analytics?: Prisma.AnalyticsUncheckedCreateNestedManyWithoutPostInput
 }
 
 export type PostCreateOrConnectWithoutPostChannelsInput = {
@@ -858,6 +892,7 @@ export type PostUpdateWithoutPostChannelsInput = {
   creator?: Prisma.UserUpdateOneRequiredWithoutPostsNestedInput
   bulkJob?: Prisma.BulkJobUpdateOneWithoutPostsNestedInput
   media?: Prisma.PostMediaUpdateManyWithoutPostNestedInput
+  analytics?: Prisma.AnalyticsUpdateManyWithoutPostNestedInput
 }
 
 export type PostUncheckedUpdateWithoutPostChannelsInput = {
@@ -872,6 +907,7 @@ export type PostUncheckedUpdateWithoutPostChannelsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   media?: Prisma.PostMediaUncheckedUpdateManyWithoutPostNestedInput
+  analytics?: Prisma.AnalyticsUncheckedUpdateManyWithoutPostNestedInput
 }
 
 export type PostCreateWithoutMediaInput = {
@@ -885,6 +921,7 @@ export type PostCreateWithoutMediaInput = {
   creator: Prisma.UserCreateNestedOneWithoutPostsInput
   bulkJob?: Prisma.BulkJobCreateNestedOneWithoutPostsInput
   postChannels?: Prisma.PostChannelCreateNestedManyWithoutPostInput
+  analytics?: Prisma.AnalyticsCreateNestedManyWithoutPostInput
 }
 
 export type PostUncheckedCreateWithoutMediaInput = {
@@ -899,6 +936,7 @@ export type PostUncheckedCreateWithoutMediaInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   postChannels?: Prisma.PostChannelUncheckedCreateNestedManyWithoutPostInput
+  analytics?: Prisma.AnalyticsUncheckedCreateNestedManyWithoutPostInput
 }
 
 export type PostCreateOrConnectWithoutMediaInput = {
@@ -928,6 +966,7 @@ export type PostUpdateWithoutMediaInput = {
   creator?: Prisma.UserUpdateOneRequiredWithoutPostsNestedInput
   bulkJob?: Prisma.BulkJobUpdateOneWithoutPostsNestedInput
   postChannels?: Prisma.PostChannelUpdateManyWithoutPostNestedInput
+  analytics?: Prisma.AnalyticsUpdateManyWithoutPostNestedInput
 }
 
 export type PostUncheckedUpdateWithoutMediaInput = {
@@ -942,6 +981,81 @@ export type PostUncheckedUpdateWithoutMediaInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   postChannels?: Prisma.PostChannelUncheckedUpdateManyWithoutPostNestedInput
+  analytics?: Prisma.AnalyticsUncheckedUpdateManyWithoutPostNestedInput
+}
+
+export type PostCreateWithoutAnalyticsInput = {
+  title?: string | null
+  content: string
+  status?: $Enums.PostStatus
+  scheduledAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  bufferAccount: Prisma.BufferAccountCreateNestedOneWithoutPostsInput
+  creator: Prisma.UserCreateNestedOneWithoutPostsInput
+  bulkJob?: Prisma.BulkJobCreateNestedOneWithoutPostsInput
+  postChannels?: Prisma.PostChannelCreateNestedManyWithoutPostInput
+  media?: Prisma.PostMediaCreateNestedManyWithoutPostInput
+}
+
+export type PostUncheckedCreateWithoutAnalyticsInput = {
+  id?: number
+  bufferAccountId: number
+  title?: string | null
+  content: string
+  status?: $Enums.PostStatus
+  scheduledAt?: Date | string | null
+  bulkJobId?: number | null
+  createdBy: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  postChannels?: Prisma.PostChannelUncheckedCreateNestedManyWithoutPostInput
+  media?: Prisma.PostMediaUncheckedCreateNestedManyWithoutPostInput
+}
+
+export type PostCreateOrConnectWithoutAnalyticsInput = {
+  where: Prisma.PostWhereUniqueInput
+  create: Prisma.XOR<Prisma.PostCreateWithoutAnalyticsInput, Prisma.PostUncheckedCreateWithoutAnalyticsInput>
+}
+
+export type PostUpsertWithoutAnalyticsInput = {
+  update: Prisma.XOR<Prisma.PostUpdateWithoutAnalyticsInput, Prisma.PostUncheckedUpdateWithoutAnalyticsInput>
+  create: Prisma.XOR<Prisma.PostCreateWithoutAnalyticsInput, Prisma.PostUncheckedCreateWithoutAnalyticsInput>
+  where?: Prisma.PostWhereInput
+}
+
+export type PostUpdateToOneWithWhereWithoutAnalyticsInput = {
+  where?: Prisma.PostWhereInput
+  data: Prisma.XOR<Prisma.PostUpdateWithoutAnalyticsInput, Prisma.PostUncheckedUpdateWithoutAnalyticsInput>
+}
+
+export type PostUpdateWithoutAnalyticsInput = {
+  title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  content?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumPostStatusFieldUpdateOperationsInput | $Enums.PostStatus
+  scheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  bufferAccount?: Prisma.BufferAccountUpdateOneRequiredWithoutPostsNestedInput
+  creator?: Prisma.UserUpdateOneRequiredWithoutPostsNestedInput
+  bulkJob?: Prisma.BulkJobUpdateOneWithoutPostsNestedInput
+  postChannels?: Prisma.PostChannelUpdateManyWithoutPostNestedInput
+  media?: Prisma.PostMediaUpdateManyWithoutPostNestedInput
+}
+
+export type PostUncheckedUpdateWithoutAnalyticsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  bufferAccountId?: Prisma.IntFieldUpdateOperationsInput | number
+  title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  content?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumPostStatusFieldUpdateOperationsInput | $Enums.PostStatus
+  scheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bulkJobId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  createdBy?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  postChannels?: Prisma.PostChannelUncheckedUpdateManyWithoutPostNestedInput
+  media?: Prisma.PostMediaUncheckedUpdateManyWithoutPostNestedInput
 }
 
 export type PostCreateWithoutBulkJobInput = {
@@ -955,6 +1069,7 @@ export type PostCreateWithoutBulkJobInput = {
   creator: Prisma.UserCreateNestedOneWithoutPostsInput
   postChannels?: Prisma.PostChannelCreateNestedManyWithoutPostInput
   media?: Prisma.PostMediaCreateNestedManyWithoutPostInput
+  analytics?: Prisma.AnalyticsCreateNestedManyWithoutPostInput
 }
 
 export type PostUncheckedCreateWithoutBulkJobInput = {
@@ -969,6 +1084,7 @@ export type PostUncheckedCreateWithoutBulkJobInput = {
   updatedAt?: Date | string
   postChannels?: Prisma.PostChannelUncheckedCreateNestedManyWithoutPostInput
   media?: Prisma.PostMediaUncheckedCreateNestedManyWithoutPostInput
+  analytics?: Prisma.AnalyticsUncheckedCreateNestedManyWithoutPostInput
 }
 
 export type PostCreateOrConnectWithoutBulkJobInput = {
@@ -1020,6 +1136,7 @@ export type PostUpdateWithoutCreatorInput = {
   bulkJob?: Prisma.BulkJobUpdateOneWithoutPostsNestedInput
   postChannels?: Prisma.PostChannelUpdateManyWithoutPostNestedInput
   media?: Prisma.PostMediaUpdateManyWithoutPostNestedInput
+  analytics?: Prisma.AnalyticsUpdateManyWithoutPostNestedInput
 }
 
 export type PostUncheckedUpdateWithoutCreatorInput = {
@@ -1034,6 +1151,7 @@ export type PostUncheckedUpdateWithoutCreatorInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   postChannels?: Prisma.PostChannelUncheckedUpdateManyWithoutPostNestedInput
   media?: Prisma.PostMediaUncheckedUpdateManyWithoutPostNestedInput
+  analytics?: Prisma.AnalyticsUncheckedUpdateManyWithoutPostNestedInput
 }
 
 export type PostUncheckedUpdateManyWithoutCreatorInput = {
@@ -1071,6 +1189,7 @@ export type PostUpdateWithoutBufferAccountInput = {
   bulkJob?: Prisma.BulkJobUpdateOneWithoutPostsNestedInput
   postChannels?: Prisma.PostChannelUpdateManyWithoutPostNestedInput
   media?: Prisma.PostMediaUpdateManyWithoutPostNestedInput
+  analytics?: Prisma.AnalyticsUpdateManyWithoutPostNestedInput
 }
 
 export type PostUncheckedUpdateWithoutBufferAccountInput = {
@@ -1085,6 +1204,7 @@ export type PostUncheckedUpdateWithoutBufferAccountInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   postChannels?: Prisma.PostChannelUncheckedUpdateManyWithoutPostNestedInput
   media?: Prisma.PostMediaUncheckedUpdateManyWithoutPostNestedInput
+  analytics?: Prisma.AnalyticsUncheckedUpdateManyWithoutPostNestedInput
 }
 
 export type PostUncheckedUpdateManyWithoutBufferAccountInput = {
@@ -1122,6 +1242,7 @@ export type PostUpdateWithoutBulkJobInput = {
   creator?: Prisma.UserUpdateOneRequiredWithoutPostsNestedInput
   postChannels?: Prisma.PostChannelUpdateManyWithoutPostNestedInput
   media?: Prisma.PostMediaUpdateManyWithoutPostNestedInput
+  analytics?: Prisma.AnalyticsUpdateManyWithoutPostNestedInput
 }
 
 export type PostUncheckedUpdateWithoutBulkJobInput = {
@@ -1136,6 +1257,7 @@ export type PostUncheckedUpdateWithoutBulkJobInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   postChannels?: Prisma.PostChannelUncheckedUpdateManyWithoutPostNestedInput
   media?: Prisma.PostMediaUncheckedUpdateManyWithoutPostNestedInput
+  analytics?: Prisma.AnalyticsUncheckedUpdateManyWithoutPostNestedInput
 }
 
 export type PostUncheckedUpdateManyWithoutBulkJobInput = {
@@ -1158,11 +1280,13 @@ export type PostUncheckedUpdateManyWithoutBulkJobInput = {
 export type PostCountOutputType = {
   postChannels: number
   media: number
+  analytics: number
 }
 
 export type PostCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   postChannels?: boolean | PostCountOutputTypeCountPostChannelsArgs
   media?: boolean | PostCountOutputTypeCountMediaArgs
+  analytics?: boolean | PostCountOutputTypeCountAnalyticsArgs
 }
 
 /**
@@ -1189,6 +1313,13 @@ export type PostCountOutputTypeCountMediaArgs<ExtArgs extends runtime.Types.Exte
   where?: Prisma.PostMediaWhereInput
 }
 
+/**
+ * PostCountOutputType without action
+ */
+export type PostCountOutputTypeCountAnalyticsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AnalyticsWhereInput
+}
+
 
 export type PostSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1206,6 +1337,7 @@ export type PostSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   bulkJob?: boolean | Prisma.Post$bulkJobArgs<ExtArgs>
   postChannels?: boolean | Prisma.Post$postChannelsArgs<ExtArgs>
   media?: boolean | Prisma.Post$mediaArgs<ExtArgs>
+  analytics?: boolean | Prisma.Post$analyticsArgs<ExtArgs>
   _count?: boolean | Prisma.PostCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["post"]>
 
@@ -1231,6 +1363,7 @@ export type PostInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   bulkJob?: boolean | Prisma.Post$bulkJobArgs<ExtArgs>
   postChannels?: boolean | Prisma.Post$postChannelsArgs<ExtArgs>
   media?: boolean | Prisma.Post$mediaArgs<ExtArgs>
+  analytics?: boolean | Prisma.Post$analyticsArgs<ExtArgs>
   _count?: boolean | Prisma.PostCountOutputTypeDefaultArgs<ExtArgs>
 }
 
@@ -1242,6 +1375,7 @@ export type $PostPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     bulkJob: Prisma.$BulkJobPayload<ExtArgs> | null
     postChannels: Prisma.$PostChannelPayload<ExtArgs>[]
     media: Prisma.$PostMediaPayload<ExtArgs>[]
+    analytics: Prisma.$AnalyticsPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1599,6 +1733,7 @@ export interface Prisma__PostClient<T, Null = never, ExtArgs extends runtime.Typ
   bulkJob<T extends Prisma.Post$bulkJobArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Post$bulkJobArgs<ExtArgs>>): Prisma.Prisma__BulkJobClient<runtime.Types.Result.GetResult<Prisma.$BulkJobPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   postChannels<T extends Prisma.Post$postChannelsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Post$postChannelsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PostChannelPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   media<T extends Prisma.Post$mediaArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Post$mediaArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PostMediaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  analytics<T extends Prisma.Post$analyticsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Post$analyticsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AnalyticsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2045,6 +2180,30 @@ export type Post$mediaArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs
   take?: number
   skip?: number
   distinct?: Prisma.PostMediaScalarFieldEnum | Prisma.PostMediaScalarFieldEnum[]
+}
+
+/**
+ * Post.analytics
+ */
+export type Post$analyticsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Analytics
+   */
+  select?: Prisma.AnalyticsSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Analytics
+   */
+  omit?: Prisma.AnalyticsOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AnalyticsInclude<ExtArgs> | null
+  where?: Prisma.AnalyticsWhereInput
+  orderBy?: Prisma.AnalyticsOrderByWithRelationInput | Prisma.AnalyticsOrderByWithRelationInput[]
+  cursor?: Prisma.AnalyticsWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AnalyticsScalarFieldEnum | Prisma.AnalyticsScalarFieldEnum[]
 }
 
 /**

@@ -85,6 +85,7 @@ model Post {
   bulkJob       BulkJob?      @relation(fields: [bulkJobId], references: [id])
   postChannels  PostChannel[]
   media         PostMedia[]
+  analytics     Analytics[]
 
   @@map("posts")
 }
@@ -107,6 +108,7 @@ model PostChannel {
   post    Post    @relation(fields: [postId], references: [id], onDelete: Cascade)
   channel Channel @relation(fields: [channelId], references: [id])
 
+  @@unique([postId, channelId])
   @@map("post_channels")
 }
 
@@ -149,6 +151,7 @@ model Analytics {
   syncedAt    DateTime
 
   channel Channel @relation(fields: [channelId], references: [id])
+  post    Post?   @relation(fields: [postId], references: [id], onDelete: SetNull)
 
   @@map("analytics")
 }

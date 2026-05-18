@@ -250,6 +250,7 @@ export type PostChannelOrderByWithRelationInput = {
 
 export type PostChannelWhereUniqueInput = Prisma.AtLeast<{
   id?: number
+  postId_channelId?: Prisma.PostChannelPostIdChannelIdCompoundUniqueInput
   AND?: Prisma.PostChannelWhereInput | Prisma.PostChannelWhereInput[]
   OR?: Prisma.PostChannelWhereInput[]
   NOT?: Prisma.PostChannelWhereInput | Prisma.PostChannelWhereInput[]
@@ -260,7 +261,7 @@ export type PostChannelWhereUniqueInput = Prisma.AtLeast<{
   sentAt?: Prisma.DateTimeNullableFilter<"PostChannel"> | Date | string | null
   post?: Prisma.XOR<Prisma.PostScalarRelationFilter, Prisma.PostWhereInput>
   channel?: Prisma.XOR<Prisma.ChannelScalarRelationFilter, Prisma.ChannelWhereInput>
-}, "id">
+}, "id" | "postId_channelId">
 
 export type PostChannelOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -360,6 +361,11 @@ export type PostChannelOrderByRelevanceInput = {
   fields: Prisma.PostChannelOrderByRelevanceFieldEnum | Prisma.PostChannelOrderByRelevanceFieldEnum[]
   sort: Prisma.SortOrder
   search: string
+}
+
+export type PostChannelPostIdChannelIdCompoundUniqueInput = {
+  postId: number
+  channelId: number
 }
 
 export type PostChannelCountOrderByAggregateInput = {
