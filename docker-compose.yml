@@ -1,0 +1,34 @@
+services:
+  buzz:
+    build: .
+    container_name: buzz-social-manager
+    restart: always
+    ports:
+      - "3100:3000"
+    environment:
+      DATABASE_URL: "mysql://root:YOUR_MYSQL_PASSWORD@mysql:3306/buffer_manager"
+      NEXTAUTH_SECRET: "GANTI_DENGAN_RANDOM_STRING_MINIMAL_32_CHAR"
+      NEXTAUTH_URL: "http://YOUR_SERVER_IP:3100"
+      ENCRYPT_KEY: "GANTI_DENGAN_64_KARAKTER_HEX"
+      NODE_ENV: "production"
+    volumes:
+      - ./uploads:/app/uploads
+    networks:
+      - YOUR_DOCKER_NETWORK
+    depends_on:
+      - migrate
+
+  migrate:
+    image: node:20-alpine
+    working_dir: /app
+    volumes:
+      - .:/app
+    command: sh -c "npm install && npx prisma migrate deploy"
+    environment:
+      DATABASE_URL: "mysql://root:YOUR_MYSQL_PASSWORD@mysql:3306/buffer_manager"
+    networks:
+      - YOUR_DOCKER_NETWORK
+
+networks:
+  YOUR_DOCKER_NETWORK:
+    external: true
