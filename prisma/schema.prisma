@@ -1,9 +1,3 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
-// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
-
 generator client {
   provider = "prisma-client"
   output   = "../src/generated/prisma"
@@ -12,4 +6,171 @@ generator client {
 datasource db {
   provider = "mysql"
   url      = env("DATABASE_URL")
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  name         String   @db.VarChar(100)
+  email        String   @unique @db.VarChar(150)
+  passwordHash String   @db.VarChar(255)
+  role         UserRole @default(member)
+  createdAt    DateTime @default(now())
+
+  posts                 Post[]
+  bulkJobs              BulkJob[]
+  bufferAccountsCreated BufferAccount[]
+
+  @@map("users")
+}
+
+enum UserRole {
+  admin
+  member
+}
+
+model BufferAccount {
+  id             Int      @id @default(autoincrement())
+  name           String   @db.VarChar(100)
+  apiKey         String   @db.Text
+  organizationId String?  @db.VarChar(100)
+  isActive       Boolean  @default(true)
+  createdBy      Int
+  createdAt      DateTime @default(now())
+
+  creator  User      @relation(fields: [createdBy], references: [id])
+  channels Channel[]
+  posts    Post[]
+
+  @@map("buffer_accounts")
+}
+
+model Channel {
+  id              Int      @id @default(autoincrement())
+  bufferAccountId Int
+  bufferChannelId String   @db.VarChar(100)
+  platform        Platform
+  name            String   @db.VarChar(150)
+  avatarUrl       String?  @db.Text
+  timezone        String?  @db.VarChar(50)
+  syncedAt        DateTime?
+
+  bufferAccount BufferAccount @relation(fields: [bufferAccountId], references: [id], onDelete: Cascade)
+  postChannels  PostChannel[]
+  analytics     Analytics[]
+
+  @@map("channels")
+}
+
+enum Platform {
+  facebook
+  x
+  instagram
+  tiktok
+}
+
+model Post {
+  id              Int        @id @default(autoincrement())
+  bufferAccountId Int
+  title           String?    @db.VarChar(255)
+  content         String     @db.Text
+  status          PostStatus @default(draft)
+  scheduledAt     DateTime?
+  bulkJobId       Int?
+  createdBy       Int
+  createdAt       DateTime   @default(now())
+  updatedAt       DateTime   @updatedAt
+
+  bufferAccount BufferAccount @relation(fields: [bufferAccountId], references: [id])
+  creator       User          @relation(fields: [createdBy], references: [id])
+  bulkJob       BulkJob?      @relation(fields: [bulkJobId], references: [id])
+  postChannels  PostChannel[]
+  media         PostMedia[]
+
+  @@map("posts")
+}
+
+enum PostStatus {
+  draft
+  scheduled
+  sent
+  failed
+}
+
+model PostChannel {
+  id           Int                @id @default(autoincrement())
+  postId       Int
+  channelId    Int
+  bufferPostId String?            @db.VarChar(100)
+  status       PostChannelStatus?
+  sentAt       DateTime?
+
+  post    Post    @relation(fields: [postId], references: [id], onDelete: Cascade)
+  channel Channel @relation(fields: [channelId], references: [id])
+
+  @@map("post_channels")
+}
+
+enum PostChannelStatus {
+  scheduled
+  sent
+  failed
+}
+
+model PostMedia {
+  id        Int       @id @default(autoincrement())
+  postId    Int
+  filePath  String    @db.VarChar(500)
+  fileType  MediaType
+  fileSize  Int
+  url       String?   @db.Text
+  createdAt DateTime  @default(now())
+
+  post Post @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  @@map("post_media")
+}
+
+enum MediaType {
+  image
+  video
+}
+
+model Analytics {
+  id          Int      @id @default(autoincrement())
+  channelId   Int
+  postId      Int?
+  impressions Int      @default(0)
+  reach       Int      @default(0)
+  likes       Int      @default(0)
+  comments    Int      @default(0)
+  shares      Int      @default(0)
+  clicks      Int      @default(0)
+  date        DateTime @db.Date
+  syncedAt    DateTime
+
+  channel Channel @relation(fields: [channelId], references: [id])
+
+  @@map("analytics")
+}
+
+model BulkJob {
+  id             Int           @id @default(autoincrement())
+  name           String        @db.VarChar(100)
+  status         BulkJobStatus @default(pending)
+  totalPosts     Int           @default(0)
+  processedPosts Int           @default(0)
+  createdBy      Int
+  createdAt      DateTime      @default(now())
+
+  creator User   @relation(fields: [createdBy], references: [id])
+  posts   Post[]
+
+  @@map("bulk_jobs")
+}
+
+enum BulkJobStatus {
+  pending
+  processing
+  done
+  failed
 }
