@@ -154,6 +154,7 @@ model Analytics {
   channel Channel @relation(fields: [channelId], references: [id])
   post    Post?   @relation(fields: [postId], references: [id], onDelete: SetNull)
 
+  @@unique([channelId, postId])
   @@map("analytics")
 }
 

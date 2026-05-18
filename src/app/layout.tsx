@@ -4,6 +4,10 @@ import './globals.css'
 import { Toaster } from '@/components/ui/toaster'
 import { ThemeProvider } from 'next-themes'
 
+if (typeof window === 'undefined') {
+  import('@/lib/cron').then(({ initCron }) => initCron())
+}
+
 const inter = Inter({ subsets: ['latin'] })
 
 export const metadata: Metadata = {
