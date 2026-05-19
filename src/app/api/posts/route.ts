@@ -56,9 +56,9 @@ export async function POST(req: Request) {
       scheduledAt: scheduledAt ? new Date(scheduledAt) : null,
       createdBy: parseInt(session.user.id),
       media: mediaFiles?.length
-        ? { create: mediaFiles.map((m: { filePath: string; fileType: string; fileSize: number; url: string }) => ({
-            filePath: m.filePath, fileType: m.fileType as 'image' | 'video',
-            fileSize: m.fileSize, url: m.url,
+        ? { create: mediaFiles.map((m: { url: string; fileType: string }) => ({
+            filePath: m.url, fileType: m.fileType as 'image' | 'video',
+            fileSize: 0, url: m.url,
           })) }
         : undefined,
     },
@@ -72,15 +72,29 @@ export async function POST(req: Request) {
 
   for (const channel of channels) {
     try {
+      const assetList = mediaFiles?.length
+        ? mediaFiles.map((m: { url: string; fileType: string }) =>
+            m.fileType === 'video'
+              ? { video: { url: m.url } }
+              : { image: { url: m.url } }
+          )
+        : undefined
+
       const result = await createPost(apiKey, {
         channelId: channel.bufferChannelId,
         text: content,
+        schedulingType: 'automatic',
+        mode: action === 'now' ? 'shareNow' : 'customScheduled',
         dueAt: action === 'schedule' ? scheduledAt : undefined,
-        mediaUrls: mediaFiles?.map((m: { url: string }) => `${process.env.NEXTAUTH_URL}${m.url}`),
+        assets: assetList,
+        ...(channel.platform === 'instagram' && {
+          metadata: { instagram: { type: 'post', shouldShareToFeed: true } },
+        }),
       })
 
-      if (result.__typename === 'UserError') {
-        errors.push(`${channel.name}: ${result.message}`)
+      if (!result || result.__typename !== 'PostActionSuccess') {
+        const msg = (result as { message?: string })?.message ?? 'Unknown error'
+        errors.push(`${channel.name}: ${msg}`)
         await prisma.postChannel.create({
           data: { postId: post.id, channelId: channel.id, status: 'failed' },
         })
@@ -91,6 +105,7 @@ export async function POST(req: Request) {
       }
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : String(err)
+      console.error(`[posts] createPost error for channel ${channel.bufferChannelId}:`, err)
       errors.push(`${channel.name}: ${message}`)
     }
   }
