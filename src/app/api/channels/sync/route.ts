@@ -17,7 +17,13 @@ export async function POST(req: Request) {
   if (!account) return NextResponse.json({ error: 'Akun tidak ditemukan' }, { status: 404 })
 
   const apiKey = decrypt(account.apiKey)
-  const rawChannels = await getChannels(apiKey, account.organizationId)
+  let rawChannels: Awaited<ReturnType<typeof getChannels>>
+  try {
+    rawChannels = await getChannels(apiKey, account.organizationId)
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : 'Unknown error'
+    return NextResponse.json({ error: `Gagal ambil channels dari Buffer: ${msg}` }, { status: 502 })
+  }
 
   let synced = 0
   for (const ch of rawChannels) {

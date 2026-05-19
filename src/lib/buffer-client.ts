@@ -8,8 +8,12 @@ export class RateLimitError extends Error {
 }
 
 export function maskPlatform(platform: string): string {
-  const map: Record<string, string> = { twitter: 'x', facebook: 'facebook', instagram: 'instagram', tiktok: 'tiktok' }
-  return map[platform.toLowerCase()] ?? platform.toLowerCase()
+  const p = platform.toLowerCase()
+  if (p === 'twitter' || p === 'x' || p.startsWith('twitter')) return 'x'
+  if (p.startsWith('facebook') || p === 'fb') return 'facebook'
+  if (p.startsWith('instagram') || p === 'ig') return 'instagram'
+  if (p.startsWith('tiktok')) return 'tiktok'
+  return p
 }
 
 export class ApiKeyError extends Error {
@@ -42,72 +46,35 @@ async function gql<T>(apiKey: string, query: string, variables?: Record<string, 
   return json.data as T
 }
 
-// Coba beberapa variasi query untuk dapat organization ID
+// Query yang benar berdasarkan schema Buffer API aktual:
+// - organizations nested di bawah account
+// - channels butuh input: { organizationId }
 export async function getOrganizationId(apiKey: string): Promise<string | null> {
-  // Variasi 1: query langsung ke organizations
-  try {
-    const d = await gql<{ organizations: Array<{ id: string }> }>(apiKey, `query { organizations { id } }`)
-    if (d.organizations?.[0]?.id) return d.organizations[0].id
-  } catch (e) {
-    if (e instanceof ApiKeyError) throw e
-  }
-
-  // Variasi 2: nested di bawah account
-  try {
-    const d = await gql<{ account: { organizations: Array<{ id: string }> } }>(
-      apiKey,
-      `query { account { organizations { id } } }`
-    )
-    if (d.account?.organizations?.[0]?.id) return d.account.organizations[0].id
-  } catch (e) {
-    if (e instanceof ApiKeyError) throw e
-  }
-
-  // Variasi 3: nested di bawah me
-  try {
-    const d = await gql<{ me: { organizations: Array<{ id: string }> } }>(
-      apiKey,
-      `query { me { organizations { id } } }`
-    )
-    if (d.me?.organizations?.[0]?.id) return d.me.organizations[0].id
-  } catch (e) {
-    if (e instanceof ApiKeyError) throw e
-  }
-
-  return null
+  const d = await gql<{ account: { organizations: Array<{ id: string }> } }>(
+    apiKey,
+    `query { account { organizations { id } } }`
+  )
+  return d.account?.organizations?.[0]?.id ?? null
 }
 
 export async function getOrganizations(apiKey: string) {
-  const data = await gql<{ organizations: Array<{ id: string; name: string }> }>(
+  const d = await gql<{ account: { organizations: Array<{ id: string; name: string }> } }>(
     apiKey,
-    `query { organizations { id name } }`
+    `query { account { organizations { id name } } }`
   )
-  return data.organizations
+  return d.account?.organizations ?? []
 }
 
 export async function getChannels(apiKey: string, organizationId: string | null) {
-  // Kalau ada organizationId, kirim sebagai filter; kalau tidak, query semua channels
-  if (organizationId) {
-    try {
-      const data = await gql<{
-        channels: Array<{ id: string; name: string; service: string; avatar: string; timezone: string }>
-      }>(
-        apiKey,
-        `query GetChannels($organizationId: String!) {
-          channels(organizationId: $organizationId) { id name service avatar timezone }
-        }`,
-        { organizationId }
-      )
-      return data.channels
-    } catch (e) {
-      if (e instanceof ApiKeyError) throw e
-    }
-  }
-
-  // Fallback: query channels tanpa filter organizationId
   const data = await gql<{
     channels: Array<{ id: string; name: string; service: string; avatar: string; timezone: string }>
-  }>(apiKey, `query { channels { id name service avatar timezone } }`)
+  }>(
+    apiKey,
+    `query GetChannels($input: ChannelsInput!) {
+      channels(input: $input) { id name service avatar timezone }
+    }`,
+    { input: { organizationId } }
+  )
   return data.channels
 }
 
