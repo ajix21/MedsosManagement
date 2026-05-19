@@ -52,11 +52,19 @@ async function processRows(
       const result = await createPost(apiKey, {
         channelId: channel.bufferChannelId,
         text: row.content,
+        schedulingType: 'automatic',
+        mode: 'customScheduled',
         dueAt: new Date(row.scheduled_at).toISOString(),
-        mediaUrls: row.media_url ? [row.media_url] : undefined,
+        assets: row.media_url ? [{ image: { url: row.media_url } }] : undefined,
+        ...(channel.platform === 'instagram' && {
+          metadata: { instagram: { type: 'post' as const, shouldShareToFeed: true } },
+        }),
       })
 
-      if (result.__typename === 'UserError') throw new Error(result.message)
+      if (!result || result.__typename !== 'PostActionSuccess') {
+        const msg = (result as { message?: string })?.message ?? 'Unknown error'
+        throw new Error(msg)
+      }
 
       await prisma.postChannel.create({
         data: { postId: post.id, channelId: channel.id, bufferPostId: result.post.id, status: 'scheduled' },
