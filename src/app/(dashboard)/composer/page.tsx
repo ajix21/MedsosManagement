@@ -10,7 +10,7 @@ import { Card, CardContent } from '@/components/ui/card'
 import { Separator } from '@/components/ui/separator'
 import { PostEditor } from '@/components/composer/PostEditor'
 import { PlatformSelector } from '@/components/composer/PlatformSelector'
-import { MediaUpload } from '@/components/composer/MediaUpload'
+import { MediaUpload, type MediaFile } from '@/components/composer/MediaUpload'
 import { SchedulePicker } from '@/components/composer/SchedulePicker'
 import type { Channel } from '@/types'
 
@@ -19,7 +19,7 @@ export default function ComposerPage() {
   const [content, setContent] = useState('')
   const [channels, setChannels] = useState<Channel[]>([])
   const [selectedChannels, setSelectedChannels] = useState<number[]>([])
-  const [mediaFiles, setMediaFiles] = useState<unknown[]>([])
+  const [mediaFiles, setMediaFiles] = useState<MediaFile[]>([])
   const [action, setAction] = useState<'draft' | 'schedule' | 'now'>('now')
   const [scheduledAt, setScheduledAt] = useState('')
   const [submitting, setSubmitting] = useState(false)
@@ -58,12 +58,13 @@ export default function ComposerPage() {
       }),
     })
     setSubmitting(false)
-    const data = await res.json()
+    let data: { error?: string; errors?: string[] } = {}
+    try { data = await res.json() } catch { /* non-JSON body (e.g. 500 HTML) */ }
 
     if (res.status === 207) {
-      toast.error('Sebagian gagal', { description: data.errors.join(', ') })
+      toast.error('Sebagian gagal', { description: data.errors?.join(', ') ?? 'Error tidak diketahui' })
     } else if (!res.ok) {
-      toast.error('Gagal', { description: data.error }); return
+      toast.error('Gagal', { description: data.error ?? `HTTP ${res.status}` }); return
     } else {
       toast.success(action === 'draft' ? 'Draft disimpan' : action === 'now' ? 'Post dikirim!' : 'Post dijadwalkan!')
     }
