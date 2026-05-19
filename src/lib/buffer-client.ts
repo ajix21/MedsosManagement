@@ -39,7 +39,10 @@ async function gql<T>(apiKey: string, query: string, variables?: Record<string, 
     throw new ApiKeyError(`Buffer API error: ${res.status} ${res.statusText}`, res.status)
   }
 
-  if (!res.ok) throw new Error(`Buffer API error: ${res.status} ${res.statusText}`)
+  if (!res.ok) {
+    const body = await res.text().catch(() => '')
+    throw new Error(`Buffer API error: ${res.status} ${res.statusText} — ${body}`)
+  }
 
   const json = await res.json()
   if (json.errors?.length) throw new Error(json.errors[0].message)
@@ -78,25 +81,42 @@ export async function getChannels(apiKey: string, organizationId: string | null)
   return data.channels
 }
 
+export type SchedulingType = 'notification' | 'automatic'
+export type ShareMode = 'addToQueue' | 'shareNow' | 'shareNext' | 'customScheduled' | 'recommendedTime'
+
+export interface AssetInput {
+  image?: { url: string }
+  video?: { url: string; thumbnail?: string }
+}
+
 export interface CreatePostInput {
   channelId: string
   text: string
+  schedulingType: SchedulingType
+  mode: ShareMode
   dueAt?: string
-  mediaUrls?: string[]
+  assets?: AssetInput[]
+  metadata?: {
+    instagram?: {
+      type: 'post' | 'story' | 'reel'
+      shouldShareToFeed?: boolean
+      firstComment?: string
+    }
+  }
 }
 
 export async function createPost(apiKey: string, input: CreatePostInput) {
   const data = await gql<{
     createPost:
-      | { __typename: 'CreatePostSuccess'; post: { id: string; status: string; dueAt: string } }
-      | { __typename: 'UserError'; message: string }
+      | { __typename: 'PostActionSuccess'; post: { id: string; status: string; dueAt: string } }
+      | { __typename: 'MutationError'; message: string }
   }>(
     apiKey,
     `mutation CreatePost($input: CreatePostInput!) {
       createPost(input: $input) {
         __typename
-        ... on CreatePostSuccess { post { id status dueAt } }
-        ... on UserError { message }
+        ... on PostActionSuccess { post { id status dueAt } }
+        ... on MutationError { message }
       }
     }`,
     { input }
@@ -115,20 +135,33 @@ export async function deletePost(apiKey: string, postId: string) {
 export async function updatePostSchedule(apiKey: string, postId: string, dueAt: string) {
   const data = await gql<{
     updatePost:
-      | { __typename: 'UpdatePostSuccess'; post: { id: string; dueAt: string } }
-      | { __typename: 'UserError'; message: string }
+      | { __typename: 'PostActionSuccess'; post: { id: string; dueAt: string } }
+      | { __typename: 'MutationError'; message: string }
   }>(
     apiKey,
     `mutation UpdatePost($postId: String!, $input: UpdatePostInput!) {
       updatePost(postId: $postId, input: $input) {
         __typename
-        ... on UpdatePostSuccess { post { id dueAt } }
-        ... on UserError { message }
+        ... on PostActionSuccess { post { id dueAt } }
+        ... on MutationError { message }
       }
     }`,
     { postId, input: { dueAt } }
   )
   return data.updatePost
+}
+
+export async function getPostStatus(apiKey: string, postId: string): Promise<string | null> {
+  try {
+    const data = await gql<{ post: { status: string } | null }>(
+      apiKey,
+      `query GetPostStatus($postId: String!) { post(postId: $postId) { status } }`,
+      { postId }
+    )
+    return data.post?.status ?? null
+  } catch {
+    return null
+  }
 }
 
 export async function getPostAnalytics(apiKey: string, postId: string) {
