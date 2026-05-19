@@ -44,7 +44,7 @@ export default function AnalyticsPage() {
   }, {})
 
   const chartRows = Object.entries(chartData ?? {}).map(([date, vals]) => ({ date, ...vals }))
-  const platforms = [...new Set(data?.summary.map((s) => s.channel.platform) ?? [])] as Platform[]
+  const platforms = Array.from(new Set(data?.summary.map((s) => s.channel.platform) ?? [])) as Platform[]
 
   return (
     <div className="space-y-6">

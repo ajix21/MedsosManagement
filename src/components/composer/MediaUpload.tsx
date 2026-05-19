@@ -2,7 +2,6 @@
 
 import { useState, useRef } from 'react'
 import { toast } from 'sonner'
-import { Button } from '@/components/ui/button'
 import { Upload, X, FileVideo } from 'lucide-react'
 
 interface MediaFile { filename: string; filePath: string; fileType: 'image' | 'video'; fileSize: number; url: string }
