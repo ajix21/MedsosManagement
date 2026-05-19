@@ -2,7 +2,6 @@ import { auth, signOut } from '@/auth'
 import { Button } from '@/components/ui/button'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
-import { ThemeToggle } from './ThemeToggle'
 import { AccountSwitcher } from './AccountSwitcher'
 import { LogOut } from 'lucide-react'
 
@@ -12,7 +11,6 @@ export async function TopBar() {
     <header className="h-12 bg-slate-900 border-b border-slate-800 flex items-center px-4 gap-3">
       <AccountSwitcher />
       <div className="flex-1" />
-      <ThemeToggle />
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button variant="ghost" size="icon" className="rounded-full">

@@ -17,7 +17,7 @@ export async function POST(req: Request) {
   if (!account) return NextResponse.json({ error: 'Akun tidak ditemukan' }, { status: 404 })
 
   const apiKey = decrypt(account.apiKey)
-  const rawChannels = await getChannels(apiKey, account.organizationId ?? '')
+  const rawChannels = await getChannels(apiKey, account.organizationId)
 
   let synced = 0
   for (const ch of rawChannels) {

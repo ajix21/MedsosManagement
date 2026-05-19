@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server'
 import { auth } from '@/auth'
 import { prisma } from '@/lib/prisma'
 import { encrypt, maskApiKey } from '@/lib/encrypt'
-import { getOrganizations } from '@/lib/buffer-client'
+import { getOrganizationId, ApiKeyError } from '@/lib/buffer-client'
 
 export async function GET() {
   const session = await auth()
@@ -26,10 +26,13 @@ export async function POST(req: Request) {
 
   let organizationId: string | null = null
   try {
-    const orgs = await getOrganizations(apiKey)
-    organizationId = orgs[0]?.id ?? null
-  } catch {
-    return NextResponse.json({ error: 'API key tidak valid atau tidak dapat terhubung ke Buffer' }, { status: 422 })
+    organizationId = await getOrganizationId(apiKey)
+  } catch (err) {
+    if (err instanceof ApiKeyError) {
+      return NextResponse.json({ error: 'API key tidak valid atau tidak memiliki akses' }, { status: 422 })
+    }
+    // Error lain (network, GraphQL schema berbeda) — tetap lanjutkan simpan account
+    console.warn('[buffer-accounts] Gagal ambil organizationId:', err)
   }
 
   const account = await prisma.bufferAccount.create({
