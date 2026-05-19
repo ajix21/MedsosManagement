@@ -14,8 +14,13 @@ export function AccountSwitcher() {
       .then((r) => r.json())
       .then((data: Account[]) => {
         setAccounts(data)
+        if (!data.length) return
         const saved = localStorage.getItem('activeAccountId')
-        setSelected(saved ?? String(data[0]?.id ?? ''))
+        const activeId = saved ?? String(data[0].id)
+        setSelected(activeId)
+        // Simpan dan dispatch supaya semua halaman (Composer, Dashboard, dll) langsung load
+        localStorage.setItem('activeAccountId', activeId)
+        window.dispatchEvent(new CustomEvent('accountChanged', { detail: { accountId: activeId } }))
       })
       .catch(() => {})
   }, [])
