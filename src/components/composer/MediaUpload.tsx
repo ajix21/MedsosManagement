@@ -1,75 +1,97 @@
 'use client'
 
-import { useState, useRef } from 'react'
-import { toast } from 'sonner'
-import { Upload, X, FileVideo } from 'lucide-react'
+import { useState } from 'react'
+import { X, ImageIcon, Plus } from 'lucide-react'
+import { Input } from '@/components/ui/input'
+import { Button } from '@/components/ui/button'
 
-interface MediaFile { filename: string; filePath: string; fileType: 'image' | 'video'; fileSize: number; url: string }
+export interface MediaFile {
+  url: string
+  fileType: 'image' | 'video'
+}
+
 interface Props { onChange: (files: MediaFile[]) => void }
 
-export function MediaUpload({ onChange }: Props) {
-  const [files, setFiles] = useState<MediaFile[]>([])
-  const [uploading, setUploading] = useState(false)
-  const inputRef = useRef<HTMLInputElement>(null)
+function detectType(url: string): 'image' | 'video' {
+  const lower = url.toLowerCase()
+  if (lower.includes('.mp4') || lower.includes('.mov') || lower.includes('.webm')) return 'video'
+  return 'image'
+}
 
-  async function handleFiles(fileList: FileList | null) {
-    if (!fileList) return
-    if (files.length + fileList.length > 4) {
-      toast.error('Maksimal 4 file per post')
+export function MediaUpload({ onChange }: Props) {
+  const [urls, setUrls] = useState<MediaFile[]>([])
+  const [input, setInput] = useState('')
+  const [error, setError] = useState('')
+
+  function add() {
+    const trimmed = input.trim()
+    if (!trimmed.startsWith('http://') && !trimmed.startsWith('https://')) {
+      setError('URL harus diawali dengan http:// atau https://')
       return
     }
-    setUploading(true)
-    const form = new FormData()
-    Array.from(fileList).forEach((f) => form.append('files', f))
-    const res = await fetch('/api/media/upload', { method: 'POST', body: form })
-    setUploading(false)
-    if (!res.ok) {
-      const err = await res.json()
-      toast.error('Upload gagal', { description: err.error })
-      return
-    }
-    const uploaded: MediaFile[] = await res.json()
-    const next = [...files, ...uploaded]
-    setFiles(next)
+    if (urls.length >= 4) { setError('Maksimal 4 media per post'); return }
+    const next = [...urls, { url: trimmed, fileType: detectType(trimmed) }]
+    setUrls(next)
+    onChange(next)
+    setInput('')
+    setError('')
+  }
+
+  function remove(idx: number) {
+    const next = urls.filter((_, i) => i !== idx)
+    setUrls(next)
     onChange(next)
   }
 
-  function remove(filename: string) {
-    const next = files.filter((f) => f.filename !== filename)
-    setFiles(next)
-    onChange(next)
+  function handleKey(e: React.KeyboardEvent) {
+    if (e.key === 'Enter') { e.preventDefault(); add() }
   }
 
   return (
-    <div className="space-y-2">
-      <p className="text-sm font-medium text-slate-300">Media <span className="text-slate-500">(maks 4 file)</span></p>
-      <div className="border-2 border-dashed border-slate-700 rounded-lg p-4 text-center cursor-pointer hover:border-indigo-500 transition-colors"
-        onClick={() => inputRef.current?.click()}
-        onDragOver={(e) => e.preventDefault()}
-        onDrop={(e) => { e.preventDefault(); handleFiles(e.dataTransfer.files) }}>
-        <Upload className="h-6 w-6 mx-auto mb-2 text-slate-500" />
-        <p className="text-slate-400 text-sm">Drag &amp; drop atau klik untuk upload</p>
-        <p className="text-slate-600 text-xs mt-1">Gambar (JPG/PNG/GIF/WEBP) maks 15MB · Video (MP4/MOV) maks 100MB</p>
-        <input ref={inputRef} type="file" multiple
-          accept="image/jpeg,image/png,image/gif,image/webp,video/mp4,video/quicktime"
-          className="hidden" onChange={(e) => handleFiles(e.target.files)} />
+    <div className="space-y-3">
+      <p className="text-sm font-medium text-slate-300">
+        Media URL <span className="text-slate-500">(maks 4, URL publik)</span>
+      </p>
+      <div className="flex gap-2">
+        <Input
+          value={input}
+          onChange={(e) => { setInput(e.target.value); setError('') }}
+          onKeyDown={handleKey}
+          placeholder="https://example.com/image.jpg"
+          className="bg-slate-800 border-slate-700 text-slate-100 placeholder:text-slate-500 flex-1"
+        />
+        <Button
+          type="button"
+          onClick={add}
+          disabled={!input.trim() || urls.length >= 4}
+          className="bg-indigo-600 hover:bg-indigo-700 px-3"
+        >
+          <Plus className="h-4 w-4" />
+        </Button>
       </div>
-      {uploading && <p className="text-indigo-400 text-sm">Mengupload...</p>}
-      {files.length > 0 && (
+      {error && <p className="text-red-400 text-xs">{error}</p>}
+      {urls.length > 0 && (
         <div className="flex flex-wrap gap-2">
-          {files.map((f) => (
-            <div key={f.filename} className="relative group">
+          {urls.map((f, idx) => (
+            <div key={idx} className="relative group">
               {f.fileType === 'image' ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={f.url} alt="" className="w-20 h-20 object-cover rounded-lg border border-slate-700" />
+                <img
+                  src={f.url}
+                  alt=""
+                  className="w-20 h-20 object-cover rounded-lg border border-slate-700"
+                  onError={(e) => { (e.target as HTMLImageElement).style.display = 'none' }}
+                />
               ) : (
-                <div className="w-20 h-20 bg-slate-800 rounded-lg border border-slate-700 flex flex-col items-center justify-center gap-1">
-                  <FileVideo className="h-6 w-6 text-slate-400" />
-                  <span className="text-xs text-slate-500">Video</span>
+                <div className="w-20 h-20 bg-slate-800 rounded-lg border border-slate-700 flex items-center justify-center">
+                  <ImageIcon className="h-6 w-6 text-slate-400" />
                 </div>
               )}
-              <button onClick={() => remove(f.filename)}
-                className="absolute -top-1 -right-1 bg-red-600 rounded-full p-0.5 hidden group-hover:flex">
+              <button
+                type="button"
+                onClick={() => remove(idx)}
+                className="absolute -top-1 -right-1 bg-red-600 rounded-full p-0.5 hidden group-hover:flex"
+              >
                 <X className="h-3 w-3 text-white" />
               </button>
             </div>
