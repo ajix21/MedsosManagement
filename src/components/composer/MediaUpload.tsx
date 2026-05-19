@@ -47,16 +47,21 @@ export function MediaUpload({ onChange }: Props) {
     if (e.key === 'Enter') { e.preventDefault(); add() }
   }
 
+  function handleBlur() {
+    if (input.trim().startsWith('http')) add()
+  }
+
   return (
     <div className="space-y-3">
       <p className="text-sm font-medium text-slate-300">
-        Media URL <span className="text-slate-500">(maks 4, URL publik)</span>
+        Media URL <span className="text-slate-500">(maks 4 · tekan Enter atau klik + untuk menambahkan)</span>
       </p>
       <div className="flex gap-2">
         <Input
           value={input}
           onChange={(e) => { setInput(e.target.value); setError('') }}
           onKeyDown={handleKey}
+          onBlur={handleBlur}
           placeholder="https://example.com/image.jpg"
           className="bg-slate-800 border-slate-700 text-slate-100 placeholder:text-slate-500 flex-1"
         />
