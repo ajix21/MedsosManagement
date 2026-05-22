@@ -26,7 +26,26 @@ yarn-debug.log*
 yarn-error.log*
 
 # local env files
+.env
+.env.*
 .env*.local
+
+# credentials and sensitive files
+tutorial.txt
+
+# debug and test scripts
+debug_*.mjs
+test_*.js
+
+# uploaded user files (keep .gitkeep)
+uploads/*.jpg
+uploads/*.jpeg
+uploads/*.png
+uploads/*.gif
+uploads/*.webp
+
+# claude code settings
+.claude/settings.local.json
 
 # vercel
 .vercel

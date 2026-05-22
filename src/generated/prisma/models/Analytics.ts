@@ -318,6 +318,7 @@ export type AnalyticsOrderByWithRelationInput = {
 
 export type AnalyticsWhereUniqueInput = Prisma.AtLeast<{
   id?: number
+  channelId_postId?: Prisma.AnalyticsChannelIdPostIdCompoundUniqueInput
   AND?: Prisma.AnalyticsWhereInput | Prisma.AnalyticsWhereInput[]
   OR?: Prisma.AnalyticsWhereInput[]
   NOT?: Prisma.AnalyticsWhereInput | Prisma.AnalyticsWhereInput[]
@@ -333,7 +334,7 @@ export type AnalyticsWhereUniqueInput = Prisma.AtLeast<{
   syncedAt?: Prisma.DateTimeFilter<"Analytics"> | Date | string
   channel?: Prisma.XOR<Prisma.ChannelScalarRelationFilter, Prisma.ChannelWhereInput>
   post?: Prisma.XOR<Prisma.PostNullableScalarRelationFilter, Prisma.PostWhereInput> | null
-}, "id">
+}, "id" | "channelId_postId">
 
 export type AnalyticsOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -472,6 +473,11 @@ export type AnalyticsListRelationFilter = {
 
 export type AnalyticsOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type AnalyticsChannelIdPostIdCompoundUniqueInput = {
+  channelId: number
+  postId: number
 }
 
 export type AnalyticsCountOrderByAggregateInput = {

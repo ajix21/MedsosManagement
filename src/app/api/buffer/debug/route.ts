@@ -48,16 +48,39 @@ export async function GET(req: Request) {
     { input: {} }
   )
 
-  // Introspect ChannelsInput type
-  results['introspect_channels_input'] = await rawGql(
-    apiKey,
-    `query { __type(name: "ChannelsInput") { fields { name type { name kind ofType { name } } } } }`
+  results['enum_scheduling_type'] = await rawGql(
+    apiKey, `query { __type(name: "SchedulingType") { enumValues { name } } }`
+  )
+  results['enum_share_mode'] = await rawGql(
+    apiKey, `query { __type(name: "ShareMode") { enumValues { name } } }`
+  )
+  results['introspect_asset_input'] = await rawGql(
+    apiKey, `query { __type(name: "AssetInput") { inputFields { name type { name kind ofType { name } } } } }`
+  )
+  results['introspect_image_asset'] = await rawGql(
+    apiKey, `query { __type(name: "ImageAssetInput") { inputFields { name type { name kind ofType { name } } } } }`
+  )
+  results['introspect_video_asset'] = await rawGql(
+    apiKey, `query { __type(name: "VideoAssetInput") { inputFields { name type { name kind ofType { name } } } } }`
+  )
+  results['introspect_create_post_input'] = await rawGql(
+    apiKey, `query { __type(name: "CreatePostInput") { inputFields { name type { name kind ofType { name kind } } } } }`
   )
 
-  // Introspect Channel type (untuk tau field yang ada)
-  results['introspect_channel'] = await rawGql(
-    apiKey,
-    `query { __type(name: "Channel") { fields { name type { name kind } } } }`
+  results['introspect_post_action_payload'] = await rawGql(
+    apiKey, `query { __type(name: "PostActionPayload") { possibleTypes { name } } }`
+  )
+
+  results['introspect_post_action_success'] = await rawGql(
+    apiKey, `query { __type(name: "PostActionSuccess") { fields { name type { name kind ofType { name kind ofType { name } } } } } }`
+  )
+
+  results['introspect_mutation_error'] = await rawGql(
+    apiKey, `query { __type(name: "MutationError") { fields { name type { name } } } }`
+  )
+
+  results['introspect_post_input_metadata'] = await rawGql(
+    apiKey, `query { __type(name: "PostInputMetaData") { inputFields { name type { name kind ofType { name kind } } } } }`
   )
 
   return NextResponse.json({ organizationId: orgId, results })

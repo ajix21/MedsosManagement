@@ -155,8 +155,8 @@ export async function getPostStatus(apiKey: string, postId: string): Promise<str
   try {
     const data = await gql<{ post: { status: string } | null }>(
       apiKey,
-      `query GetPostStatus($postId: String!) { post(postId: $postId) { status } }`,
-      { postId }
+      `query GetPost($input: PostInput!) { post(input: $input) { status } }`,
+      { input: { id: postId } }
     )
     return data.post?.status ?? null
   } catch {
@@ -174,12 +174,12 @@ export async function getPostAnalytics(apiKey: string, postId: string) {
     }
   }>(
     apiKey,
-    `query GetPostAnalytics($postId: String!) {
-      post(postId: $postId) {
+    `query GetPostAnalytics($input: PostInput!) {
+      post(input: $input) {
         analytics { impressions reach likes comments shares clicks }
       }
     }`,
-    { postId }
+    { input: { id: postId } }
   )
   return data.post?.analytics ?? null
 }
